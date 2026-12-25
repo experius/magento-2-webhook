@@ -1,0 +1,29 @@
+tables:
+  mageplaza_webhook_history:
+    truncate: true
+
+  mageplaza_webhook_cron_schedule:
+    truncate: true
+
+  mageplaza_webhook_hook:
+    converters:
+      username:
+        converter: 'randomizeText'
+      password:
+        converter: 'randomizeText'
+      headers:
+        converter: 'anonymizeText'
+      body:
+        converter: 'anonymizeText'
+      payload_url:
+        converter: 'anonymizeText'
+      realm:
+        converter: 'setNull'
+      nonce:
+        converter: 'setNull'
+      client_nonce:
+        converter: 'setNull'
+      opaque:
+        converter: 'setNull'
+      nonce_count:
+        converter: 'setNull'
