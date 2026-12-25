@@ -241,6 +241,24 @@ Click view to view the log details
 
 ![Magento 2 wwwbhook View logs](https://i.imgur.com/yCsaTIO.png)
 
+## GDPR anonymization (smile/gdpr-dump)
+
+This module includes a [Smile GDPR Dump](https://github.com/Smile-SA/gdpr-dump) 5.x anonymization profile at `gdpr.yaml`. Compose it from your project configuration (the module profile does not extend `magento2`):
+
+```yaml
+extends:
+  - 'magento2'
+  - 'vendor/mageplaza/module-webhook/gdpr.yaml'
+
+version: '2.4.x'
+
+database:
+  host: '%env(DB_HOST)%'
+  user: '%env(DB_USER)%'
+  password: '%env(DB_PASSWORD)%'
+  name: '%env(DB_NAME)%'
+```
+
 ## Installation guide library
 
 You need to run the following command to install the library:
